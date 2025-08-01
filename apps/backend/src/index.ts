@@ -20,7 +20,7 @@ app.use(
     resave: false,
     saveUninitialized: false,
     cookie: { secure: false, maxAge: COOKIE_MAX_AGE },
-  }),
+  })
 );
 
 initPassport();
@@ -29,14 +29,14 @@ app.use(passport.authenticate('session'));
 
 const allowedHosts = process.env.ALLOWED_HOSTS
   ? process.env.ALLOWED_HOSTS.split(',')
-  : [];
+  : ['http://localhost:5173', 'http://localhost:3000'];
 
 app.use(
   cors({
     origin: allowedHosts,
     methods: 'GET,POST,PUT,DELETE',
     credentials: true,
-  }),
+  })
 );
 
 app.use('/auth', authRoute);

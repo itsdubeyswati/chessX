@@ -8,11 +8,14 @@ interface UserAvatarProps {
 
 export const UserAvatar = ({ gameMetadata, self }: UserAvatarProps) => {
   const user = useUser();
-  let player: Player;
-  if (gameMetadata?.blackPlayer.id === user.id) {
+  let player: Player | undefined;
+
+  if (!gameMetadata) {
+    player = undefined;
+  } else if (gameMetadata.blackPlayer.id === user.id) {
     player = self ? gameMetadata.blackPlayer : gameMetadata.whitePlayer;
   } else {
-    player = self ? gameMetadata?.whitePlayer! : gameMetadata?.blackPlayer!;
+    player = self ? gameMetadata.whitePlayer : gameMetadata.blackPlayer;
   }
 
   return (
